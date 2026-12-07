@@ -1,0 +1,20 @@
+S3. Purchases marked 'unsolicited' | 13) SupervisorChecks/S3_unsolicited.py
+Purchase lots with UNSOLICITED: 609; with SOLICITED ORDER DISCRETION EXERCISED: 17 (sheet Purchases, 19,505 lots)
+Unsolicited purchases (company-days): 609, of which 46 also hold an unmarked lot
+By day: 2026-01-06 8, 2026-01-08 1, 2026-03-02 181, 2026-03-11 121, 2026-03-12 107, 2026-03-13 2, 2026-03-19 2, 2026-03-23 99, 2026-03-25 88
+
+Part 1: purchases followed by a direct mention, all accounts, trading days 1-10, 500 worlds
+subset                           purch  cos days  USD m |  Praised shifted   p_up   p_lo |   any shifted   p_up |  Roasted shifted   p_up
+unsolicited                        609  300    9   42.6 |        7    13.6  0.870  0.188 |    18    26.1  0.926 |       10     7.2  0.230 thin
+other purchases, Jan-Mar 2026     1550  825   28  179.2 |        3    13.9  1.000  0.004 |    17    29.2  0.994 |       10     7.6  0.276 thin
+
+Part 2, market-adjusted return over trading days 1-10, %, Part 2 sample (p_up = share of worlds at least as large)
+subset                          statistic                              n    real  shifted   p_up  p_two worlds
+unsolicited                     Praised group, per dollar              3   -6.51     1.85  0.990  0.024    500 thin
+unsolicited                     Praised group, equal weights           3   -5.09     2.32  0.996  0.012    500 thin
+unsolicited                     all of the subset, per dollar        601    0.03     0.36  0.710  0.584    500
+unsolicited                     all of the subset, equal weights     601    0.78     0.28  0.162  0.324    500
+other purchases, Jan-Mar 2026   Praised group, per dollar              2   -8.98     0.31  0.980  0.044    500 thin
+other purchases, Jan-Mar 2026   Praised group, equal weights           2  -12.49     0.61  1.000  0.004    500 thin
+other purchases, Jan-Mar 2026   all of the subset, per dollar       1513    0.12    -0.31  0.368  0.736    500
+other purchases, Jan-Mar 2026   all of the subset, equal weights    1513   -0.26    -0.28  0.468  0.936    500

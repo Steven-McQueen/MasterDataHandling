@@ -1,0 +1,7 @@
+set,amazon_purchase_in_real_group,r_no_real,r_no_shifted,r_no_p_upper,r_no_p_two,ew_real,ew_shifted,ew_p_upper,ew_p_two
+all @realDonaldTrump,True,1.19465,0.375495,0.322,0.644,2.70594,0.837428,0.07,0.14
+A plain text,False,1.28838,-0.275071,0.196,0.392,3.26926,1.34606,0.076,0.152
+B outside office hours,True,0.228393,0.813259,0.584,0.836,3.60375,2.41697,0.212,0.424
+C capitals,True,1.21221,-0.285823,0.206,0.412,2.8396,1.02684,0.088,0.176
+two of three (combined),True,1.41809,-0.0464309,0.218,0.436,4.01593,1.75567,0.052,0.104
+fewer than two signals,False,-0.0673916,0.958347,0.642,0.72,0.998658,-1.26383,0.07,0.14

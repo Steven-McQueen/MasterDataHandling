@@ -1,0 +1,51 @@
+# Step 13, supervisor checks: decisions
+
+Written on 2026-12-07, before either script was run. Both checks were proposed by the supervisor on 2026-12-04, after he had read the full draft, so they come after every main result (Steps 6 to 12) and are reported as such. Nothing here changes the main pipeline: the scripts call the settings modules of Steps 8 and 9 through `12) AddedChecks/_common.py` and use the same windows, worlds, labels, sample and p-values.
+
+## S1. Posts likely written by the President himself
+
+**Why.** The @realDonaldTrump account is partly run by staff. If the President wanted to lift a stock he would post himself, so counting every post could dilute an effect.
+
+**Posts.** Only posts of @realDonaldTrump (Truth Social and X) in `1) SocialMedia/SocialMediaPosts.json`. A post carries a signal when:
+- **A, plain text:** no link (`links` empty), no media (`has_media` false), not a repost and not a quote.
+- **B, outside office hours:** published on a Saturday or Sunday, or before 09:00 or from 17:00 on a weekday, US Eastern time.
+- **C, capitals:** the text holds at least three words of four or more letters written entirely in capitals (links and @handles removed first).
+
+**Sets of posts tested.** A; B; C; **two of three** (at least two of A, B, C; the combined rule); and, for comparison, all @realDonaldTrump posts and the @realDonaldTrump posts with fewer than two signals.
+
+**Tests, for each set.**
+- Part 1: purchases followed within trading days 1 to 10 by a Praised direct mention (sentiment 0.5 or more) from a post of the set; the same for any tone and for Roasted. Real count against the 500 worlds, p_upper and p_lower. 18,398 purchases.
+- Part 2: the Praised group is formed from the posts of the set only (first direct mention of the set in the window decides). Return per dollar over trading days 1 to 10, midpoints, Part 2 sample, real against the 500 worlds; p_upper is the test, two-sided p beside it.
+
+**Reading.** A count under 30 real hits is reported and marked thin, as in Part 1. Six sets and two parts are run, so a single small p-value is read against that number. Limits known before the run: posts without text are not in the data (46 percent of his posts), so "no media" means a post with text and nothing else; Truth Social timestamps are rounded to the minute; the three signals are the supervisor's examples from the first term and have not been validated against posts of known authorship.
+
+## S2. Purchases that index tracking does not explain
+
+**Why.** If most purchases only follow an index, they add noise to a test for purchases placed ahead of posts.
+
+**Position.** For each company and each day: the sum of all purchases minus all sales up to and including that day, at the midpoint of the disclosed ranges, floored at zero (sheet `Trades`, 28,957 rows). Holdings from before 20 January 2025 are not observed and count as zero. Positions are at cost and are not marked to market.
+
+**Portfolio weight.** Position divided by the total of all positions. Two versions, because the observed portfolio starts at zero:
+- **Running:** the total on that day.
+- **Final:** the total at the end of the sample (31 July 2026), which does not inflate the weights of the first months.
+
+**Index weight.** Market capitalization divided by the summed market capitalization of the 1,000 largest companies of the trade universe on that day (a stand-in for the Schwab 1000); a company outside the 1,000 has index weight zero. Market capitalization is the FMP profile value stored in `4) CompanyDB/company.db` (fetched 3 to 12 November 2026; `inputs/fmp_marketcap_from_companydb.csv`), carried back to each day with the stock's adjusted close: value on day t = profile value × close(t) / profile price. Companies without a profile value or a price on the day are not classified.
+
+**Abnormal purchase.** A purchase after which portfolio weight minus index weight is at least θ, with θ = 0.25, 0.5 and 1.0 percentage points (1.0 is the supervisor's figure). The flag belongs to the purchase and stays with it in every shifted world, like its amount.
+
+**Tests, for each version and θ.** Part 1 (Praised, any tone, Roasted hits) and Part 2 (Praised group, return per dollar) on the abnormal purchases only, and on the remaining purchases, each against the same purchases in the 500 worlds.
+
+**Reading.** Thin groups marked as in S1. Twelve subsets are run. Limits known before the run: amounts are ranges, so a weight can be off by a factor of two or more; the portfolio before 2025 is unknown; the index is approximated from the traded companies and one market-cap snapshot; sales (the underweight side of the supervisor's rule) are not tested here.
+
+## S3. Purchases marked "unsolicited" (added 2026-12-07, written before the script was run)
+
+**Why.** The periodic report filed on 8 May 2026 (trades of January to March 2026) prints a broker remark after some issuer names. 625 rows carry UNSOLICITED (612 purchases, 13 sales) and 109 carry SOLICITED ORDER DISCRETION EXERCISED. The pipeline strips both remarks before the ticker match (README, Step 2.2). In brokerage use "unsolicited" means the broker did not recommend the trade. It is the only field in the filings that says anything about how an order came about, so the co-author proposed testing these purchases alone. This comes after all main results and after S1 and S2.
+
+**Subsets** (company-days of the sheet `Purchases`; a purchase belongs to a subset if at least one of its lots carries the remark):
+- **Unsolicited:** purchases with an UNSOLICITED lot.
+- **Other purchases of the same report:** purchases dated 1 January to 31 March 2026 without the remark, as the comparison within the same quarter.
+- The 17 purchases marked SOLICITED ORDER DISCRETION EXERCISED are counted and not tested (too few).
+
+**Tests.** Part 1 (Praised, any tone, Roasted hits; all three accounts, direct mentions, trading days 1 to 10) and Part 2 (Praised group, return per dollar, midpoints) on each subset, against the same purchases in the 500 worlds. Beside the Part 2 return per dollar, the equal-weighted return is reported, as in the thesis.
+
+**Reading.** The unsolicited purchases fall on very few days (five days in March 2026 hold nearly all of them), so every shifted world moves them as five blocks and the p-values rest on few independent positions. The remark appears in one report only; its absence elsewhere may mean that other brokers do not print it and not that other trades were solicited. Groups under 30 hits are marked thin.
