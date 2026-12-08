@@ -75,3 +75,15 @@ Trailing punctuation and spaces are ignored. The two forms are tested together a
 - confidence of at least 0.7, 0.8 and 0.9.
 
 **Reported per cell.** Part 1 Praised and Roasted hits, real against the 500 worlds; Part 2 Praised group return per dollar, with and without the Amazon purchase of 17 April 2026. Cells under 30 real hits are marked thin. With five sets and ten specifications there are 50 cells, so single small p-values are expected by chance.
+
+## S6. Index deviation measured on each day's purchases (added 2026-12-08, written before the run)
+
+**Why.** S2 needs the portfolio, and the portfolio before 2025 is not observed. This version needs no holdings: it asks, day by day, whether the accounts put more of that day's purchase dollars into a stock than its weight in the index would call for. A rebalancing day that tracks the index spreads its dollars roughly by index weight; a purchase that stands apart from that takes a larger share. Run after S1 to S5; the definition is a proposal for the authors and the supervisor to accept or change.
+
+**Day share.** For purchase j of company i on day t: its midpoint amount divided by the midpoint amount of all purchases on day t.
+
+**Index weight.** As in S2 (largest 1,000 companies of the trade universe by market capitalization on the day).
+
+**Abnormal purchase.** Day share minus index weight is at least θ, with θ = 1, 2 and 5 percentage points. A day with few purchases makes all of them abnormal, which is intended: purchases made outside the large baskets are exactly the ones index tracking explains least.
+
+**Tests.** Part 1 and Part 2 on the abnormal purchases and on the rest, as in S2. Thin groups marked. Limits known before the run: amounts are ranges; one market-cap snapshot; a manager who tracks several indexes or harvests losses also deviates from one index's weights.

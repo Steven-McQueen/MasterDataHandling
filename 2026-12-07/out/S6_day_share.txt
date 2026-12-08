@@ -1,0 +1,20 @@
+S6. Index deviation measured on each day's purchases | 13) SupervisorChecks/S6_day_share.py
+Purchases: 18,398 on 204 days; not classified (no index weight): 21
+
+Part 1: purchases followed by a direct mention, all accounts, trading days 1-10, 500 worlds
+ theta part       purch  cos days   USD m med/day |  Praised shifted   p_up   p_lo |   any shifted   p_up |  Roasted shifted   p_up
+   1.0 abnormal    3238 1025  194   633.0      64 |       31    39.3  0.890  0.148 |    71    84.0  0.968 |       30    24.5  0.108
+   1.0 rest       15139 1545  133   603.8     224 |      145   164.8  0.904  0.112 |   317   319.1  0.598 |       99    82.7  0.036
+   2.0 abnormal    1362  564  177   489.3      37 |       19    24.2  0.864  0.174 |    39    51.4  0.962 |       17    15.0  0.310 thin
+   2.0 rest       17015 1573  146   747.6     190 |      157   179.9  0.936  0.070 |   349   351.7  0.610 |      112    92.1  0.014
+   5.0 abnormal     434  233  131   231.7      17 |        6     9.4  0.900  0.198 |    13    18.9  0.992 |        5     4.3  0.428 thin
+   5.0 rest       17943 1588  159  1005.1     185 |      170   194.8  0.948  0.068 |   375   384.2  0.748 |      124   102.8  0.026
+
+Part 2: Praised group within the subset, return per dollar %, midpoints, Part 2 sample
+ theta part      sample    n n shift   USD m  r real r shift   p_up  p_two worlds
+   1.0 abnormal    3171   26    30.5   22.71    3.59    0.16  0.064  0.128    500 thin
+   1.0 rest       14712  102   123.6    7.58    0.77    0.71  0.456  0.912    500
+   2.0 abnormal    1331   16    19.2   22.17    3.58    0.08  0.066  0.132    500 thin
+   2.0 rest       16552  112   134.8    8.11    0.98    0.70  0.398  0.796    500
+   5.0 abnormal     420    4     7.6   15.65    5.59    0.11  0.050  0.100    500 thin
+   5.0 rest       17463  124   146.5   14.64   -0.01    0.52  0.642  0.720    500
