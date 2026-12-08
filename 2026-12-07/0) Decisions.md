@@ -87,3 +87,15 @@ Trailing punctuation and spaces are ignored. The two forms are tested together a
 **Abnormal purchase.** Day share minus index weight is at least θ, with θ = 1, 2 and 5 percentage points. A day with few purchases makes all of them abnormal, which is intended: purchases made outside the large baskets are exactly the ones index tracking explains least.
 
 **Tests.** Part 1 and Part 2 on the abnormal purchases and on the rest, as in S2. Thin groups marked. Limits known before the run: amounts are ranges; one market-cap snapshot; a manager who tracks several indexes or harvests losses also deviates from one index's weights.
+
+## S7. The relative reading of "1% over the index weight" (added 2026-12-08, written before the run)
+
+**Why.** The supervisor defined an abnormal position as one that leaves a stock "at least 1% (or more)" above its weight in the index. S2 and S6 read this as one percentage point. The other reading is relative: the stock's weight is at least 1 percent larger than its index weight (index weight 6 percent, abnormal from 6.06 percent). The meeting of 8 December did not settle which was meant, so both are put on record. Run after S1 to S6.
+
+**Abnormal purchase.** Weight divided by index weight is at least 1 + k, with k = 1 percent (the literal reading), 25 percent and 100 percent (twice the index weight). A stock outside the index (index weight zero) is abnormal whenever it is bought. A stock without a price or market cap on the day is not classified.
+
+**Weight, three versions.** As in S2: the position after the day's trades over the running total, and over the final total. As in S6: the purchase's share of the day's purchase dollars.
+
+**Tests.** Part 1 and Part 2 on the abnormal purchases and on the rest, as in S2 and S6. Groups under 30 real hits are marked thin.
+
+**Expected before the run.** Amounts are ranges and no portfolio follows an index to within 1 percent, so at k = 1 percent a large share of the purchases should be abnormal and the result should sit close to the main test. Which version is reported in the thesis is decided by the size of the groups, not by the result.
