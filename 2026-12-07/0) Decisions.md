@@ -62,3 +62,16 @@ Trailing punctuation and spaces are ignored. The two forms are tested together a
 **Tests, for each set.** As in S1: Part 1 (Praised, any tone, Roasted hits) and Part 2 (Praised group formed from the set's posts only, return per dollar, upper p as the test). Because S1 showed that the Amazon purchase of 17 April 2026 can carry a return per dollar, Part 2 is also reported without that purchase (removed in every world) and with equal weights; this is fixed here, before the run.
 
 **Reading.** A count under 30 real hits is marked thin. This is the fourth check on a subset and comes after S1 to S3, so a single small p-value is read against that number.
+
+## S5. One-at-a-time sensitivity of S1 and S4 to the labels (added 2026-12-08, grid written before the run)
+
+**Why.** To see whether the readings of S1 and S4 depend on the three scores the language model attaches to a reference. Run after the S1 to S4 results were known, so it is a sensitivity check and not a test.
+
+**Sets.** Signed posts (S4 main), posts signed "DJT", the combined rule of S1 (two of three signals), all @realDonaldTrump posts, and all three accounts (the main test of the thesis) as the reference.
+
+**Grid.** Base: Praised at sentiment 0.5 or more, Roasted at −0.5 or less, no floor on relevance or confidence. One element changes at a time:
+- sentiment cut-off 0.3, 0.7 and 1.0 (in absolute value);
+- relevance of at least 0.3, 0.5 and 0.7;
+- confidence of at least 0.7, 0.8 and 0.9.
+
+**Reported per cell.** Part 1 Praised and Roasted hits, real against the 500 worlds; Part 2 Praised group return per dollar, with and without the Amazon purchase of 17 April 2026. Cells under 30 real hits are marked thin. With five sets and ten specifications there are 50 cells, so single small p-values are expected by chance.
