@@ -1,0 +1,18 @@
+S4. Posts the President signs | 13) SupervisorChecks/S4_signed_posts.py
+Posts of @realDonaldTrump: 5,863; ending with DJT 570; ending with DONALD J. TRUMP 781; signed 1,351
+
+Part 1: purchases followed by a direct mention from the set, trading days 1-10, 18,398 purchases, 500 worlds
+set                          posts refs  cos prsd rstd |  Praised shifted   p_up   p_lo |   any shifted   p_up |  Roasted shifted   p_up
+signed (either form), main    1351  132   36   56   62 |       35    48.1  0.902  0.114 |    78    80.7  0.558 |       39    27.1  0.030
+signed 'DJT'                   570   64   15   26   34 |        9    14.0  0.904  0.150 |    45    35.7  0.080 |       35    20.7  0.004 thin
+signed 'DONALD J. TRUMP'       781   68   30   30   28 |       26    35.3  0.834  0.196 |    36    50.5  0.898 |        7     9.2  0.788 thin
+not signed                    4512  323   43   99  156 |       42    52.9  0.904  0.112 |   154   162.9  0.740 |       82    77.2  0.328
+all @realDonaldTrump          5863  455   58  155  218 |       73    95.9  0.990  0.018 |   214   225.0  0.794 |      112    97.5  0.092
+
+Part 2: Praised group formed from the set's posts only, market-adjusted return over trading days 1-10, %, Part 2 sample
+set                            n n shift  USD m  AMZN |   per $  shift   p_up |  no AMZN  shift   p_up |  eq. w.  shift   p_up worlds
+signed (either form), main    34    47.7  23.40  True |    4.05  -0.48  0.022 |     0.92  -0.58  0.258 |    2.27   0.78  0.192    500
+signed 'DJT'                   9    13.9   0.91 False |   -6.03  -4.65  0.768 |    -6.03  -4.65  0.768 |   -5.21  -4.19  0.700    500 thin
+signed 'DONALD J. TRUMP'      25    35.3  22.49  True |    4.46   0.65  0.064 |     1.81   0.54  0.268 |    4.96   2.15  0.114    500 thin
+not signed                    38    47.7   2.58 False |    1.95   1.29  0.344 |     1.95   1.29  0.344 |    2.64   0.35  0.050    500
+all @realDonaldTrump          67    88.1  25.76  True |    3.87   0.43  0.054 |     1.19   0.38  0.322 |    2.71   0.84  0.070    500

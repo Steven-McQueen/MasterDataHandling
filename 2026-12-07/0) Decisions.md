@@ -49,3 +49,16 @@ Written on 2026-12-07, before either script was run. Both checks were proposed b
 **Tests.** Part 1 (Praised, any tone, Roasted hits; all three accounts, direct mentions, trading days 1 to 10) and Part 2 (Praised group, return per dollar, midpoints) on each subset, against the same purchases in the 500 worlds. Beside the Part 2 return per dollar, the equal-weighted return is reported, as in the thesis.
 
 **Reading.** The unsolicited purchases fall on very few days (five days in March 2026 hold nearly all of them), so every shifted world moves them as five blocks and the p-values rest on few independent positions. The remark appears in one report only; its absence elsewhere may mean that other brokers do not print it and not that other trades were solicited. Groups under 30 hits are marked thin.
+
+## S4. Posts the President signs (added 2026-12-08, written before the script was run)
+
+**Why.** A fourth marker of a post written by the President himself, proposed by the co-author after the S1 results were known: posts on @realDonaldTrump that end with his signature. Unlike the three signals of S1, a signature is put there by the author and needs no assumption about hours or style.
+
+**Signed post.** A post of @realDonaldTrump whose text, with links removed, ends with
+- "DJT" (as in "President DJT"), or
+- "DONALD J. TRUMP" in capitals, alone or followed by "PRESIDENT OF THE UNITED STATES (OF AMERICA)".
+Trailing punctuation and spaces are ignored. The two forms are tested together as one set, the main set of this check. Each form alone and the unsigned posts of the account are reported beside it. The full-name form also appears under posts of the White House accounts, which are not part of this check.
+
+**Tests, for each set.** As in S1: Part 1 (Praised, any tone, Roasted hits) and Part 2 (Praised group formed from the set's posts only, return per dollar, upper p as the test). Because S1 showed that the Amazon purchase of 17 April 2026 can carry a return per dollar, Part 2 is also reported without that purchase (removed in every world) and with equal weights; this is fixed here, before the run.
+
+**Reading.** A count under 30 real hits is marked thin. This is the fourth check on a subset and comes after S1 to S3, so a single small p-value is read against that number.
