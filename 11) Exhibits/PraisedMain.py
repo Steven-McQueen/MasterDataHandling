@@ -24,7 +24,11 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams.update({"pdf.use14corefonts": True, "font.family": "sans-serif", "font.sans-serif": ["Helvetica"], "pdf.compression": 9, "axes.unicode_minus": False})
+# same style as Exhibits.py (Figures 6.1 and 6.3): serif type, the grey and orange of the histograms
+plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9,
+                     "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+                     "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+GREY, ORANGE, BAND = "#b4b2a9", "#d85a30", "#e6e4df"
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -65,11 +69,11 @@ def figure(arr, group, path):
     thin = rng.choice(len(sh), size=min(N_THIN, len(sh)), replace=False)
     lo, hi = np.percentile(sh, 2.5, axis=0), np.percentile(sh, 97.5, axis=0)
     fig, ax = plt.subplots(figsize=(7.0, 3.8))
-    ax.fill_between(DAYS, lo, hi, color="0.85", lw=0, label="95 percent of the shifted worlds")
+    ax.fill_between(DAYS, lo, hi, color=BAND, lw=0, label="95 percent of the shifted worlds")
     for i in thin:
-        ax.plot(DAYS, sh[i], color="0.6", lw=0.4, alpha=0.6)
+        ax.plot(DAYS, sh[i], color=GREY, lw=0.4, alpha=0.6)
     ax.plot(DAYS, sh.mean(axis=0), color="0.2", lw=1.2, ls="--", label="Mean of the shifted worlds")
-    ax.plot(DAYS, real, color="#c0392b", lw=2.0, label="Real calendar")
+    ax.plot(DAYS, real, color=ORANGE, lw=2.0, label="Real calendar")
     ax.axhline(0, color="0.4", lw=0.6)
     ax.set_xticks(DAYS)
     ax.set_xlabel("Trading day after the purchase")
