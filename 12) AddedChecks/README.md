@@ -56,6 +56,10 @@ which is `B5_roasted_taxloss_as_run.py` (added 2026-11-21). The committed `B5_ro
 differs from it only in the folder name in its output title and the word "round-2" removed from
 its header, so its own hash does not match the recorded one.
 
+### Added on 17 Dec 2026 (after the main results)
+
+- `D01_sentiment_cutoffs.py`: Check 18 of the thesis. Parts 1 and 2 with the sentiment cut-off at +-0.3 and +-0.7 beside the main +-0.5 (Part 2 had been run at +-0.5 only; the Part 1 counts are read from `8) Part1_Timing/2) Inference/inference.csv`), the score distribution of the direct mentions, and the score of the post that makes the Amazon purchase of 2026-04-17 Praised. `D01_sentiment_cutoffs.csv/.txt`
+
 ## Reviewer cross-checks
 
 Independent checks of the scripts above, written by a second reviewer.

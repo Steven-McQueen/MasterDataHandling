@@ -1,0 +1,58 @@
+D01. Sentiment cut-offs of +-0.3 and +-0.7 for Parts 1 and 2 (Check 18)
+
+Checks:
+  +-0.5 reproduces 9) Part2_Returns inference.csv for praised: OK
+  +-0.5 reproduces 9) Part2_Returns inference.csv for roasted: OK
+  +-0.5 without Amazon reproduces out/A8_leave_out_amazon.csv: OK
+
+Sentiment scores of the 1,310 direct mentions (all accounts):
+  -1.0:   218
+  -0.8:    20
+  -0.7:     1
+  -0.5:    31
+  -0.3:     1
+  +0.0:   622
+  +0.2:     4
+  +0.3:     1
+  +0.5:   283
+  +0.8:    52
+  +0.9:     3
+  +1.0:    74
+  between 0.3 and 0.5 (exclusive): 0; at 0.5 or above: 412, of which exactly 0.5: 283
+
+First direct post about AMZN after the purchase of 2026-04-17: 2026-04-29, @realDonaldTrump, sentiment +0.5
+
+Part 1, purchase hits (read from 8) Part1_Timing/2) Inference/inference.csv):
+  variation                    statistic                        real  shifted  p_upper  p_lower
+  +-0.3                        Praised hits (direct_pos30)       177    204.6    0.960    0.050
+  +-0.3                        Roasted hits (direct_neg30)       129    107.3    0.028    0.980
+  +-0.5 (main)                 Praised hits (direct_pos50)       176    204.1    0.958    0.048
+  +-0.5 (main)                 Roasted hits (direct_neg50)       129    107.2    0.028    0.980
+  +-0.7                        Praised hits (direct_pos70)        70     76.9    0.732    0.304
+  +-0.7                        Roasted hits (direct_neg70)       107     95.2    0.100    0.920
+  all reference types, +-0.5   Praised hits (alltypes_pos50)     205    237.6    0.956    0.050
+  all reference types, +-0.5   Roasted hits (alltypes_neg50)     141    121.6    0.064    0.948
+
+Part 2, return per dollar over trading days 1-10 (%):
+  cut-off statistic                              n  n luck    real  shifted   delta  p_upper  p_lower  p_two
+  +-0.3   Praised                              128   154.1    2.88     0.34   +2.54    0.040    0.962  0.080
+  +-0.3   Praised, equal weights               128   154.1    2.05     1.13   +0.92    0.148    0.854  0.296
+  +-0.3   Praised, without AMZN 2026-04-17     127   154.0   -0.00     0.29   -0.30    0.584    0.418  0.836
+  +-0.3   Roasted                               98    82.2   -0.09    -0.73   +0.64    0.308    0.694  0.616
+  +-0.3   Praised - Roasted                                   2.98     1.07   +1.91    0.210    0.792  0.420
+  +-0.3   Praised - No post                                   2.98     0.49   +2.48    0.054    0.948  0.108
+  +-0.3   Praised - All                                       2.88     0.45   +2.42    0.052    0.950  0.104
+  +-0.5   Praised                              128   154.0    2.88     0.34   +2.55    0.040    0.962  0.080
+  +-0.5   Praised, equal weights               128   154.0    2.05     1.12   +0.92    0.148    0.854  0.296
+  +-0.5   Praised, without AMZN 2026-04-17     127   154.0   -0.00     0.29   -0.29    0.584    0.418  0.836
+  +-0.5   Roasted                               98    82.1   -0.09    -0.73   +0.64    0.308    0.694  0.616
+  +-0.5   Praised - Roasted                                   2.98     1.06   +1.91    0.210    0.792  0.420
+  +-0.5   Praised - No post                                   2.98     0.49   +2.49    0.054    0.948  0.108
+  +-0.5   Praised - All                                       2.88     0.45   +2.43    0.052    0.950  0.104
+  +-0.7   Praised                               45    48.7   -0.97    -0.61   -0.35    0.544    0.458  0.916
+  +-0.7   Praised, equal weights                45    48.7    1.23     0.98   +0.25    0.378    0.624  0.756
+  +-0.7   Praised, without AMZN 2026-04-17      45    48.7   -0.97    -0.66   -0.30    0.542    0.460  0.920
+  +-0.7   Roasted                               76    68.1    0.93    -0.02   +0.94    0.268    0.734  0.536
+  +-0.7   Praised - Roasted                                  -1.89    -0.60   -1.29    0.698    0.304  0.608
+  +-0.7   Praised - No post                                  -0.87    -0.46   -0.41    0.544    0.458  0.916
+  +-0.7   Praised - All                                      -0.97    -0.50   -0.47    0.558    0.444  0.888
